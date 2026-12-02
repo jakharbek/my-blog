@@ -1343,7 +1343,26 @@
     });
   }
 
-  GBC.assistant = { init, open, close, _pure: { clip, tidy, buildMessages, userContent, pageBlock, sseParser, normalizeUrl, fitSize, cropRect, serverCommand } };
+  /**
+   * Для других модулей страницы (тренажёр цепного правила).
+   *   complete(messages, {signal, onText}) — один запрос к claude-server без панели; бросает ошибку с kind
+   *     'offline' | 'forbidden' | 'server' | 'config', если сервер не запущен или отказал;
+   *   ask(quote, text) — открыть панель с цитатой и сразу задать вопрос.
+   */
+  async function complete(messages, opts) {
+    opts = opts || {};
+    if (!(await checkServer())) throw Object.assign(new Error(state.serverForbidden ? T.srvErr(403) : T.noServer), { kind: state.serverForbidden ? 'forbidden' : 'offline' });
+    return streamChat(messages, opts.signal, { onThinking() {}, onText: opts.onText || (() => {}) });
+  }
+  function ask(quote, text) {
+    open(quote || null);
+    if (text) {
+      if (state.busy) el.input.value = text;
+      else send(text);
+    }
+  }
+
+  GBC.assistant = { init, open, close, complete, ask, lang: () => LANG, _pure: { clip, tidy, buildMessages, userContent, pageBlock, sseParser, normalizeUrl, fitSize, cropRect, serverCommand } };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);
   else init();
 })(typeof window !== 'undefined' ? window : globalThis);

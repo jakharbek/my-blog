@@ -500,6 +500,7 @@ RU = [
     dict(id="practice", title="Практикум: 56 примеров с решениями", blocks=[
         ("p", r"Примеры идут от очень лёгких к трудным; сложность отмечена звёздами. Сначала попробуйте решить сами, затем откройте решение: каждый шаг объяснён. Примеры № 29–34 и 42–43 решаются <b>по определению</b> (через предел), остальные — по цепному правилу, многие с проверкой."),
         ("html", '<div class="cr-sol-bar" data-viz="cr-solutions"></div>'),
+        ("callout", "key", "Тренажёр", 'Хотите решать без тетради? В <a class="ul" href="../chain-rule-trainer/">тренажёре цепного правила</a> примеры бесконечны: вы разбираете функцию на слои и вводите производную каждого звена прямо на странице, а тренажёр проверяет каждый шаг и объясняет ошибки.'),
     ]),
     dict(id="quiz", title="Проверьте себя", blocks=[
         ("quiz", [
@@ -973,6 +974,7 @@ EN = [
     dict(id="practice", title="Practice: 56 examples with solutions", blocks=[
         ("p", r"The examples go from very easy to hard; the difficulty is marked with stars. Try to solve each one yourself first, then open the solution: every step is explained. Examples No. 29–34 and 42–43 are solved <b>from the definition</b> (via the limit), the rest by the chain rule, many of them with a check."),
         ("html", '<div class="cr-sol-bar" data-viz="cr-solutions"></div>'),
+        ("callout", "key", "Trainer", 'Want to solve without a notebook? In the <a class="ul" href="../chain-rule-trainer/">chain rule trainer</a> the problems never run out: you split the function into layers and type the derivative of every link right on the page, and the trainer checks every step and explains the mistakes.'),
     ]),
     dict(id="quiz", title="Test yourself", blocks=[
         ("quiz", [
@@ -1435,6 +1437,7 @@ UZ = [
     dict(id="practice", title="Amaliyot: yechimlari bilan 56 ta misol", blocks=[
         ("p", r"Misollar juda osonlaridan qiyinlariga qarab boradi; murakkablik yulduzchalar bilan belgilangan. Avval o‘zingiz yechib ko‘ring, so‘ng yechimni oching: har bir qadam tushuntirilgan. 29–34 va 42–43-misollar <b>ta’rif bo‘yicha</b> (limit orqali) yechiladi, qolganlari — zanjir qoidasi bo‘yicha, ko‘plari tekshiruv bilan."),
         ("html", '<div class="cr-sol-bar" data-viz="cr-solutions"></div>'),
+        ("callout", "key", "Trenajyor", 'Daftarsiz yechmoqchimisiz? <a class="ul" href="../chain-rule-trainer/">Zanjir qoidasi trenajyorida</a> misollar tugamaydi: funksiyani qatlamlarga ajratasiz va har bir bo‘g‘in hosilasini to‘g‘ridan-to‘g‘ri sahifada kiritasiz, trenajyor esa har bir qadamni tekshiradi va xatolarni tushuntiradi.'),
     ]),
     dict(id="quiz", title="O‘zingizni tekshiring", blocks=[
         ("quiz", [
