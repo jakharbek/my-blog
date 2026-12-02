@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Тренажёр: цепное правило — Абдулатипов Ж.</title>
+  <meta name="description" content="Интерактивный тренажёр цепного правила: случайные примеры шести уровней и примеры от ИИ, решение по шагам прямо в браузере, проверка каждого звена и разбор типичных ошибок.">
+  <meta property="og:title" content="Тренажёр: цепное правило — Абдулатипов Ж.">
+  <meta property="og:description" content="Интерактивный тренажёр цепного правила: случайные примеры шести уровней и примеры от ИИ, решение по шагам прямо в браузере, проверка каждого звена и разбор типичных ошибок.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://javharbek.uz/ru/chain-rule-trainer/">
+  <meta property="og:image" content="https://javharbek.uz/assets/img/javharbek.png">
+  <meta property="og:site_name" content="Абдулатипов Ж.">
+  <link rel="canonical" href="https://javharbek.uz/ru/chain-rule-trainer/">
+  <link rel="alternate" hreflang="ru" href="https://javharbek.uz/ru/chain-rule-trainer/">
+  <link rel="alternate" hreflang="en" href="https://javharbek.uz/en/chain-rule-trainer/">
+  <link rel="alternate" hreflang="uz" href="https://javharbek.uz/uz/chain-rule-trainer/">
+  <link rel="alternate" hreflang="x-default" href="https://javharbek.uz/en/chain-rule-trainer/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/assistant.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../../assets/js/viz.js"></script>
+  <script defer src="../../assets/js/ct-core.js"></script>
+  <script defer src="../../assets/js/chain-trainer.js"></script>
+  <script defer src="../../assets/js/materials.js"></script>
+  <script defer src="../../assets/js/markdown.js"></script>
+  <script defer src="../../assets/js/assistant.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../ru/">Абдулатипов Ж.</a>
+    <nav class="nav" aria-label="Основная навигация">
+    <a href="../../ru/#posts">Все статьи</a>
+    <a href="../../ru/materials/">Материалы</a>
+    <a href="../../ru/about/">Обо мне</a>
+    </nav>
+    <div class="tools">
+      <nav class="langs" aria-label="Язык"><a href="../../ru/chain-rule-trainer/" lang="ru" hreflang="ru" aria-current="true">RU</a> <a href="../../en/chain-rule-trainer/" lang="en" hreflang="en">EN</a> <a href="../../uz/chain-rule-trainer/" lang="uz" hreflang="uz">UZ</a></nav>
+      <button id="theme-toggle" class="theme-btn ghost" type="button" data-labels="{&quot;toDark&quot;: &quot;Тёмная тема&quot;, &quot;toLight&quot;: &quot;Светлая тема&quot;}" aria-label="Тёмная тема">
+        <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="progress" aria-hidden="true"><div id="progress"></div></div>
+
+<main class="material fx-page">
+<section class="art-head wrap-xs">
+  <span class="kicker">Математика</span>
+  <h1>Тренажёр: цепное правило</h1>
+  <p class="dek">Без тетради и ручки: пример появляется на экране, вы разбираете его на слои, находите производную каждого звена и собираете ответ. Ответ вводится обычным текстом или кнопками, а под полем сразу видно, как тренажёр понял запись.</p>
+  <div class="author">
+    <img src="../../assets/img/javharbek.png" alt="" width="44" height="44">
+    <span class="who"><b>Javharbek Abdulatipov</b><span><time datetime="2026-12-02">2 декабря 2026</time> · 10 мин чтения</span></span>
+  </div>
+</section>
+
+<div class="art-body wrap-m">
+  <aside class="toc" aria-label="Содержание">
+    <span>Содержание</span>
+    <nav>
+      <a href="#trainer"><span class="n">1</span>Тренажёр</a>
+      <a href="#how"><span class="n">2</span>Как решать по шагам</a>
+      <a href="#input"><span class="n">3</span>Как вводить ответ</a>
+      <a href="#check"><span class="n">4</span>Как тренажёр проверяет ответ</a>
+      <a href="#levels"><span class="n">5</span>Уровни</a>
+      <a href="#ai"><span class="n">6</span>Примеры и помощь от ИИ</a>
+    </nav>
+  </aside>
+
+  <article class="article">
+    <div class="fx-hero">$$\frac{dy}{dx} = \frac{dy}{du}\cdot\frac{du}{dv}\cdot\frac{dv}{dx}$$</div>
+
+    <h2 id="trainer">Тренажёр</h2>
+    <div class="ct" data-ct><noscript>Тренажёру нужен JavaScript: включите его в браузере.</noscript></div>
+
+    <h2 id="how">Как решать по шагам</h2>
+    <p>В режиме «По шагам» тренажёр ведёт по той же схеме, что и разборы в статье о цепном правиле. Каждый шаг проверяется сразу; следующий открывается, когда текущий решён.</p>
+    <ol class="flist"><li><b>Разбор на слои.</b> Тренажёр спрашивает, что стоит внутри внешней функции, и предлагает варианты. Внутренняя функция — это <i>весь</i> аргумент внешней, а не его кусок. После верного ответа появляется запись вида $y = u^3,\ u = \sin v$.</li><li><b>Производная каждого звена.</b> Внешний слой дифференцируют по <i>его собственной</i> переменной: для $y = u^3$ ответ $3u^2$, а не $3x^2$. Если сразу подставить внутреннюю функцию, тренажёр тоже засчитает ответ.</li><li><b>Самая внутренняя функция</b> — обычная производная по $x$.</li><li><b>Ответ.</b> Звенья перемножают и возвращаются к $x$. Кнопка «Собрать из звеньев» подставит введённые звенья в поле, а сократить и упростить ответ можно самому — тренажёр примет любую верную запись.</li></ol>
+    <p>В режиме «Сразу ответ» остаётся одно поле — для тех, кто уже набил руку. Уровень «Мастер» решается только так: там цепное правило стоит внутри произведения, частного или суммы.</p>
+    <div class="callout key"><b>Клавиши</b><p><b>Enter</b> — проверить; после верного ответа фокус на кнопке «Следующий пример», и Enter открывает новый пример. Экранная клавиатура (кнопка «Клавиатура») вставляет функции сразу со скобками и ставит курсор внутрь; на телефоне она открывается сама и заменяет системную.</p></div>
+
+    <h2 id="input">Как вводить ответ</h2>
+    <p>Ответ пишут так же, как в калькуляторе или в Python, только проще: умножение можно не ставить, скобки у функции — по желанию. Под полем сразу видно, как тренажёр понял запись, — если формула там не та, что вы имели в виду, поправьте ввод до проверки.</p>
+    <div class="table-wrap"><table class="data"><thead><tr><th>Ввод</th><th>Как понимается</th></tr></thead><tbody><tr><td><code>2x cos(x^2)</code></td><td>$2x\cos\left(x^{2}\right)$</td></tr><tr><td><code>3*x^2*cos(x^3)</code></td><td>$3x^{2}\cos\left(x^{3}\right)$ — звёздочки можно ставить, а можно не ставить</td></tr><tr><td><code>sin^2(3x)</code></td><td>$\sin^{2}\left(3x\right)$ — степень функции пишут и так: <code>sin(3x)^2</code></td></tr><tr><td><code>sin 2x</code></td><td>$\sin\left(2x\right)$ — функция без скобок берёт ближайший множитель</td></tr><tr><td><code>e^(x^2)</code></td><td>$e^{x^{2}}$ — <code>e^2x</code> означает $e^2\cdot x$ — показатель берите в скобки</td></tr><tr><td><code>exp(-x)</code></td><td>$e^{-x}$</td></tr><tr><td><code>sqrt(x^2+1)</code></td><td>$\sqrt{x^{2} + 1}$ — или <code>√(x^2+1)</code></td></tr><tr><td><code>1/(x^2+1)</code></td><td>$\frac{1}{x^{2} + 1}$</td></tr><tr><td><code>(2x+1)^-3</code></td><td>$\frac{1}{\left(2x + 1\right)^{3}}$ — минус в показателе можно без скобок</td></tr><tr><td><code>ln x</code></td><td>$\ln x$ — <code>log</code> — тоже натуральный логарифм</td></tr><tr><td><code>tg(x^2)</code></td><td>$\operatorname{tg}\left(x^{2}\right)$ — или <code>tan</code></td></tr><tr><td><code>arctg 2x</code></td><td>$\operatorname{arctg}\left(2x\right)$ — или <code>arctan</code>, <code>atan</code></td></tr><tr><td><code>sigma(3x-1)</code></td><td>$\sigma\left(3x - 1\right)$ — сигмоида; можно <code>σ(3x-1)</code></td></tr><tr><td><code>0,5x</code></td><td>$\frac{x}{2}$ — десятичная запятая или точка</td></tr><tr><td><code>x²</code></td><td>$x^{2}$ — значки ² и ³ тоже понимаются</td></tr></tbody></table></div>
+    <p>В звеньях пошагового режима, кроме $x$, доступна переменная своего слоя: $u$, $v$, $w$ или $z$. Регистр букв не важен, пробелы — тоже.</p>
+
+    <h2 id="check">Как тренажёр проверяет ответ</h2>
+    <p>Одну и ту же производную можно записать по-разному: $-\operatorname{tg} x$ и $-\frac{\sin x}{\cos x}$, $\frac{x}{\sqrt{x^2+1}}$ и $x\,(x^2 + 1)^{-1/2}$. Поэтому тренажёр не сравнивает строки, а вычисляет ваш ответ и верную производную в <b>12 точках</b>, где обе определены, и сравнивает числа с точностью до миллионной доли. Две разные элементарные функции, совпавшие во всех двенадцати случайных точках, на практике не встречаются, а точки у каждого примера свои.</p>
+    <p>Верную производную тренажёр находит сам, символьно, по тем же правилам, что в статье: производные основных функций, правила суммы и произведения, цепное правило. Пример от ИИ проходит через тот же разбор — ИИ никогда не решает, верен ли ответ.</p>
+    <p>Если ответ не совпал, тренажёр ищет причину. Он перебирает типичные ошибки и сравнивает ваш ответ с каждой из них в тех же точках:</p>
+    <ul class="flist"><li>забыт множитель — производная внутренней функции или одного из средних звеньев (тренажёр назовёт, какого именно);</li><li>производная внешней функции взята от $x$, а не от внутренней функции: $\cos x$ вместо $\cos(2x + 1)$;</li><li>в производную внешней функции подставлена производная внутренней: $F'(g'(x))$ вместо $F'(g(x))\cdot g'(x)$;</li><li>ошибка в формуле одного звена: показатель степени не уменьшен, потерян минус у косинуса, $(a^u)'$ без $\ln a$, перепутаны $\arcsin$ и $\operatorname{arctg}$, неверная производная сигмоиды и другие;</li><li>ответ отличается только знаком или постоянным множителем.</li></ul>
+    <p>Если ни одна типичная ошибка не подошла, тренажёр показывает число: значение вашего выражения и верной производной в одной точке, например при $x = 1$. Этого обычно хватает, чтобы найти ошибку самому.</p>
+
+    <h2 id="levels">Уровни</h2>
+    <div class="table-wrap"><table class="data"><thead><tr><th>Уровень</th><th>Что внутри</th><th>Пример</th></tr></thead><tbody><tr><td>1 · Разминка</td><td>Два слоя: степень, корень, $\sin$, $\cos$, $e^u$ или $\ln$ от линейной функции</td><td>$\sqrt{2x + 5}$</td></tr><tr><td>2 · Два слоя</td><td>Все основные функции, в том числе $\operatorname{tg}$, $a^u$, $\operatorname{arctg}$, $\arcsin$; внутри — многочлены, $\sin x$, $e^x$, $\ln x$</td><td>$\cos\left(x^{2} + 4x + 3\right)$</td></tr><tr><td>3 · Три слоя</td><td>Три вложенные функции</td><td>$e^{\sin\left(\cos x\right)}$</td></tr><tr><td>4 · Четыре слоя</td><td>Четыре вложенные функции</td><td>$\sin^{2}\left(e^{\cos x}\right)$</td></tr><tr><td>5 · Нейросети</td><td>Сигмоида, $\tanh$, softplus $\ln(1 + e^u)$, логарифм правдоподобия и квадратичная потеря от $w x + b$</td><td>$\left(\sigma\left(2x - 1\right) - 1\right)^{2}$</td></tr><tr><td>6 · Мастер</td><td>Цепное правило внутри произведения, частного и суммы; решается сразу ответом</td><td>$x^{2}\cos^{3} x$</td></tr></tbody></table></div>
+    <p>Генератор подстраивается под вас: семейства функций, на которых вы ошибаетесь, выпадают чаще. Статистика — в блоке «Слабые места» под тренажёром; она, как и счёт, хранится только в этом браузере.</p>
+
+    <h2 id="ai">Примеры и помощь от ИИ</h2>
+    <p>Кнопка «Пример от ИИ» просит ИИ-ассистента блога составить пример нужного уровня — с коротким сюжетом: где такая зависимость встречается. В поле рядом можно задать тему: «физика», «экономика», «нейросети». Ассистент работает через claude-server — Claude на вашем компьютере, ключ API не нужен; как его запустить, показывает панель ассистента (значок чата в шапке).</p>
+    <p>Функцию от ИИ тренажёр сначала разбирает и проверяет: что в ней только $x$, что она определена на отрезке и в ней есть вложенные функции. Если пример не подошёл, ИИ получает причину и составляет другой. Производную и проверку ответа тренажёр всегда делает сам.</p>
+    <p>Кнопка «Спросить ИИ» открывает панель ассистента с примером и вашим последним ответом и просит объяснить, где ошибка, не называя сразу готовый ответ. Без запущенного ассистента всё остальное — генератор, проверка, подсказки и решения — работает как обычно.</p>
+
+    <div class="tags"><a href="../../ru/#posts">Тренажёр</a><a href="../../ru/#posts">Производные</a><a href="../../ru/#posts">Математический анализ</a></div>
+  </article>
+</div>
+
+<nav class="fx-nav" aria-label="Все статьи">
+  <div class="wrap-m">
+    <a class="prev" href="../chain-rule/"><span class="kicker">Теория</span><span class="big">Цепное правило: производная сложной функции от определения до нейросетей</span></a>
+    <a class="next" href="../derivative-gradient/"><span class="kicker">Статья</span><span class="big">Производная, частная производная и градиент</span></a>
+  </div>
+</nav>
+</main>
+
+<footer class="site-footer">
+  <nav aria-label="Ссылки в подвале">
+    <span>Javharbek Abdulatipov © 2026</span>
+    <a href="../../ru/#posts">Статьи</a>
+    <a href="../../ru/materials/">Материалы</a>
+    <a href="../../ru/about/">Обо мне</a>
+    <a href="https://www.linkedin.com/in/javharbek-abdulatipov">LinkedIn</a>
+    <a href="https://github.com/jakharbek">GitHub</a>
+    <a href="https://t.me/javharbek16">Telegram</a>
+  </nav>
+</footer>
+
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

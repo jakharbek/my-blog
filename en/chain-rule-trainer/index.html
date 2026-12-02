@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Trainer: the chain rule — Abdulatipov J.</title>
+  <meta name="description" content="An interactive chain rule trainer: random problems at six levels and problems from the AI, step-by-step solving right in the browser, a check of every link and an explanation of common mistakes.">
+  <meta property="og:title" content="Trainer: the chain rule — Abdulatipov J.">
+  <meta property="og:description" content="An interactive chain rule trainer: random problems at six levels and problems from the AI, step-by-step solving right in the browser, a check of every link and an explanation of common mistakes.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://javharbek.uz/en/chain-rule-trainer/">
+  <meta property="og:image" content="https://javharbek.uz/assets/img/javharbek.png">
+  <meta property="og:site_name" content="Abdulatipov J.">
+  <link rel="canonical" href="https://javharbek.uz/en/chain-rule-trainer/">
+  <link rel="alternate" hreflang="ru" href="https://javharbek.uz/ru/chain-rule-trainer/">
+  <link rel="alternate" hreflang="en" href="https://javharbek.uz/en/chain-rule-trainer/">
+  <link rel="alternate" hreflang="uz" href="https://javharbek.uz/uz/chain-rule-trainer/">
+  <link rel="alternate" hreflang="x-default" href="https://javharbek.uz/en/chain-rule-trainer/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/assistant.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../../assets/js/viz.js"></script>
+  <script defer src="../../assets/js/ct-core.js"></script>
+  <script defer src="../../assets/js/chain-trainer.js"></script>
+  <script defer src="../../assets/js/materials.js"></script>
+  <script defer src="../../assets/js/markdown.js"></script>
+  <script defer src="../../assets/js/assistant.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../en/">Abdulatipov J.</a>
+    <nav class="nav" aria-label="Main navigation">
+    <a href="../../en/#posts">All articles</a>
+    <a href="../../en/materials/">Materials</a>
+    <a href="../../en/about/">About me</a>
+    </nav>
+    <div class="tools">
+      <nav class="langs" aria-label="Language"><a href="../../ru/chain-rule-trainer/" lang="ru" hreflang="ru">RU</a> <a href="../../en/chain-rule-trainer/" lang="en" hreflang="en" aria-current="true">EN</a> <a href="../../uz/chain-rule-trainer/" lang="uz" hreflang="uz">UZ</a></nav>
+      <button id="theme-toggle" class="theme-btn ghost" type="button" data-labels="{&quot;toDark&quot;: &quot;Dark theme&quot;, &quot;toLight&quot;: &quot;Light theme&quot;}" aria-label="Dark theme">
+        <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="progress" aria-hidden="true"><div id="progress"></div></div>
+
+<main class="material fx-page">
+<section class="art-head wrap-xs">
+  <span class="kicker">Mathematics</span>
+  <h1>Trainer: the chain rule</h1>
+  <p class="dek">No notebook and no pen: a problem appears on the screen, you split it into layers, find the derivative of every link and assemble the answer. You type the answer as plain text or with buttons, and right under the field you see how the trainer read it.</p>
+  <div class="author">
+    <img src="../../assets/img/javharbek.png" alt="" width="44" height="44">
+    <span class="who"><b>Javharbek Abdulatipov</b><span><time datetime="2026-12-02">2 December 2026</time> · 10 min read</span></span>
+  </div>
+</section>
+
+<div class="art-body wrap-m">
+  <aside class="toc" aria-label="Contents">
+    <span>Contents</span>
+    <nav>
+      <a href="#trainer"><span class="n">1</span>The trainer</a>
+      <a href="#how"><span class="n">2</span>How to solve step by step</a>
+      <a href="#input"><span class="n">3</span>How to type an answer</a>
+      <a href="#check"><span class="n">4</span>How the trainer checks an answer</a>
+      <a href="#levels"><span class="n">5</span>Levels</a>
+      <a href="#ai"><span class="n">6</span>Problems and help from the AI</a>
+    </nav>
+  </aside>
+
+  <article class="article">
+    <div class="fx-hero">$$\frac{dy}{dx} = \frac{dy}{du}\cdot\frac{du}{dv}\cdot\frac{dv}{dx}$$</div>
+
+    <h2 id="trainer">The trainer</h2>
+    <div class="ct" data-ct><noscript>The trainer needs JavaScript: turn it on in your browser.</noscript></div>
+
+    <h2 id="how">How to solve step by step</h2>
+    <p>In the “Step by step” mode the trainer follows the same scheme as the walkthroughs in the article on the chain rule. Every step is checked at once; the next one opens when the current one is solved.</p>
+    <ol class="flist"><li><b>Split into layers.</b> The trainer asks what sits inside the outer function and offers options. The inner function is the <i>whole</i> argument of the outer one, not a piece of it. After the right answer a record like $y = u^3,\ u = \sin v$ appears.</li><li><b>The derivative of every link.</b> The outer layer is differentiated with respect to <i>its own</i> variable: for $y = u^3$ the answer is $3u^2$, not $3x^2$. If you substitute the inner function right away, the trainer accepts that too.</li><li><b>The innermost function</b> is an ordinary derivative with respect to $x$.</li><li><b>The answer.</b> Multiply the links and return to $x$. The button “Assemble from the links” puts your links into the field, and you may cancel and simplify the answer yourself: the trainer accepts any correct form.</li></ol>
+    <p>In the “Answer only” mode one field remains, for those who already have the knack. The “Master” level is solved only this way: there the chain rule sits inside a product, a quotient or a sum.</p>
+    <div class="callout key"><b>Keys</b><p><b>Enter</b> checks; after a correct answer the focus moves to the “Next problem” button, and Enter opens a new problem. The on-screen keypad (the “Keypad” button) inserts functions together with brackets and puts the cursor inside; on a phone it opens by itself and replaces the system keyboard.</p></div>
+
+    <h2 id="input">How to type an answer</h2>
+    <p>You type the answer as in a calculator or in Python, only simpler: the multiplication sign is optional, and so are the brackets of a function. Right under the field you see how the trainer read the expression: if the formula there is not the one you meant, fix the input before checking.</p>
+    <div class="table-wrap"><table class="data"><thead><tr><th>Input</th><th>Read as</th></tr></thead><tbody><tr><td><code>2x cos(x^2)</code></td><td>$2x\cos\left(x^{2}\right)$</td></tr><tr><td><code>3*x^2*cos(x^3)</code></td><td>$3x^{2}\cos\left(x^{3}\right)$ — you may put the asterisks or leave them out</td></tr><tr><td><code>sin^2(3x)</code></td><td>$\sin^{2}\left(3x\right)$ — a power of a function can also be typed as <code>sin(3x)^2</code></td></tr><tr><td><code>sin 2x</code></td><td>$\sin\left(2x\right)$ — a function without brackets takes the nearest factor</td></tr><tr><td><code>e^(x^2)</code></td><td>$e^{x^{2}}$ — <code>e^2x</code> means $e^2\cdot x$: put the exponent in brackets</td></tr><tr><td><code>exp(-x)</code></td><td>$e^{-x}$</td></tr><tr><td><code>sqrt(x^2+1)</code></td><td>$\sqrt{x^{2} + 1}$ — or <code>√(x^2+1)</code></td></tr><tr><td><code>1/(x^2+1)</code></td><td>$\frac{1}{x^{2} + 1}$</td></tr><tr><td><code>(2x+1)^-3</code></td><td>$\frac{1}{\left(2x + 1\right)^{3}}$ — a minus in the exponent needs no brackets</td></tr><tr><td><code>ln x</code></td><td>$\ln x$ — <code>log</code> is the natural logarithm too</td></tr><tr><td><code>tan(x^2)</code></td><td>$\tan\left(x^{2}\right)$ — or <code>tg</code></td></tr><tr><td><code>arctan 2x</code></td><td>$\arctan\left(2x\right)$ — or <code>arctg</code>, <code>atan</code></td></tr><tr><td><code>sigma(3x-1)</code></td><td>$\sigma\left(3x - 1\right)$ — the sigmoid; <code>σ(3x-1)</code> works too</td></tr><tr><td><code>0,5x</code></td><td>$\frac{x}{2}$ — a decimal comma or a point</td></tr><tr><td><code>x²</code></td><td>$x^{2}$ — the signs ² and ³ are read too</td></tr></tbody></table></div>
+    <p>In the links of the step-by-step mode, besides $x$, the variable of the layer is available: $u$, $v$, $w$ or $z$. Letter case does not matter, and neither do spaces.</p>
+
+    <h2 id="check">How the trainer checks an answer</h2>
+    <p>The same derivative can be written in different ways: $-\tan x$ and $-\frac{\sin x}{\cos x}$, $\frac{x}{\sqrt{x^2+1}}$ and $x\,(x^2 + 1)^{-1/2}$. So the trainer does not compare strings: it evaluates your answer and the right derivative at <b>12 points</b> where both are defined and compares the numbers to within a millionth. Two different elementary functions that coincide at all twelve random points do not occur in practice, and every problem has its own points.</p>
+    <p>The trainer finds the right derivative itself, symbolically, by the same rules as in the article: the derivatives of the basic functions, the sum and product rules, the chain rule. A problem from the AI goes through the same analysis: the AI never decides whether an answer is right.</p>
+    <p>If the answer does not match, the trainer looks for the cause. It goes through the common mistakes and compares your answer with each of them at the same points:</p>
+    <ul class="flist"><li>a missing factor: the derivative of the inner function or of one of the middle links (the trainer names which one);</li><li>the derivative of the outer function taken at $x$ instead of the inner function: $\cos x$ instead of $\cos(2x + 1)$;</li><li>the derivative of the inner function substituted into the derivative of the outer one: $F'(g'(x))$ instead of $F'(g(x))\cdot g'(x)$;</li><li>a mistake in the formula of one link: the exponent not lowered, the lost minus of the cosine, $(a^u)'$ without $\ln a$, $\arcsin$ and $\arctan$ swapped, a wrong derivative of the sigmoid and others;</li><li>an answer that differs only by its sign or by a constant factor.</li></ul>
+    <p>If no common mistake fits, the trainer shows a number: the value of your expression and of the right derivative at one point, for example at $x = 1$. That is usually enough to find the mistake yourself.</p>
+
+    <h2 id="levels">Levels</h2>
+    <div class="table-wrap"><table class="data"><thead><tr><th>Level</th><th>What is inside</th><th>Example</th></tr></thead><tbody><tr><td>1 · Warm-up</td><td>Two layers: a power, a root, $\sin$, $\cos$, $e^u$ or $\ln$ of a linear function</td><td>$\sqrt{2x + 5}$</td></tr><tr><td>2 · Two layers</td><td>All the basic functions, including $\tan$, $a^u$, $\arctan$, $\arcsin$; inside: polynomials, $\sin x$, $e^x$, $\ln x$</td><td>$\cos\left(x^{2} + 4x + 3\right)$</td></tr><tr><td>3 · Three layers</td><td>Three nested functions</td><td>$e^{\sin\left(\cos x\right)}$</td></tr><tr><td>4 · Four layers</td><td>Four nested functions</td><td>$\sin^{2}\left(e^{\cos x}\right)$</td></tr><tr><td>5 · Neural nets</td><td>The sigmoid, $\tanh$, softplus $\ln(1 + e^u)$, the log-likelihood and the quadratic loss of $w x + b$</td><td>$\left(\sigma\left(2x - 1\right) - 1\right)^{2}$</td></tr><tr><td>6 · Master</td><td>The chain rule inside a product, a quotient and a sum; solved with the answer only</td><td>$x^{2}\cos^{3} x$</td></tr></tbody></table></div>
+    <p>The generator adapts to you: the families of functions you make mistakes on come up more often. The statistics are in the “Weak spots” block under the trainer; like the score, they are kept only in this browser.</p>
+
+    <h2 id="ai">Problems and help from the AI</h2>
+    <p>The “Problem from the AI” button asks the blog’s AI assistant to write a problem of the chosen level, with a short story about where such a dependence occurs. In the field next to it you can set a topic: “physics”, “economics”, “neural networks”. The assistant works through claude-server, that is Claude on your computer, with no API key; the assistant panel (the chat icon in the header) shows how to start it.</p>
+    <p>The trainer first parses and checks the function from the AI: that it contains only $x$, that it is defined on an interval and that it has nested functions. If a problem does not fit, the AI gets the reason and writes another one. The trainer always finds the derivative and checks the answer itself.</p>
+    <p>The “Ask the AI” button opens the assistant panel with the problem and your last answer and asks it to explain where the mistake is without giving away the answer right away. Without a running assistant everything else works as usual: the generator, the checks, the hints and the solutions.</p>
+
+    <div class="tags"><a href="../../en/#posts">Trainer</a><a href="../../en/#posts">Derivatives</a><a href="../../en/#posts">Calculus</a></div>
+  </article>
+</div>
+
+<nav class="fx-nav" aria-label="All articles">
+  <div class="wrap-m">
+    <a class="prev" href="../chain-rule/"><span class="kicker">Theory</span><span class="big">The chain rule: the derivative of a composite function from the definition to neural networks</span></a>
+    <a class="next" href="../derivative-gradient/"><span class="kicker">Article</span><span class="big">The derivative, the partial derivative and the gradient</span></a>
+  </div>
+</nav>
+</main>
+
+<footer class="site-footer">
+  <nav aria-label="Footer links">
+    <span>Javharbek Abdulatipov © 2026</span>
+    <a href="../../en/#posts">Articles</a>
+    <a href="../../en/materials/">Materials</a>
+    <a href="../../en/about/">About me</a>
+    <a href="https://www.linkedin.com/in/javharbek-abdulatipov">LinkedIn</a>
+    <a href="https://github.com/jakharbek">GitHub</a>
+    <a href="https://t.me/javharbek16">Telegram</a>
+  </nav>
+</footer>
+
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

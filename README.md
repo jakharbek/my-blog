@@ -45,6 +45,14 @@ tools/content_deriv.py     статья «Производная, частная
                            проверка: python3 tools/content_deriv.py; рисунки — assets/js/deriv.js,
                            7 анимаций раздела «Производная в движении» — assets/js/deriv-motion.js
 tools/deriv_drills.py      46 примеров практикума, решённых по определению (ru, en, uz); проверка: python3 tools/deriv_drills.py
+tools/content_trainer.py   «Тренажёр: цепное правило» (ru, en, uz): тексты страницы; примеры ввода сверяет с разбором
+                           python3 tools/content_trainer.py (нужен Node)
+assets/js/ct-core.js       ядро тренажёра без DOM: разбор ввода (неявное умножение, sin x, sin²x, e^x, √, «,»), символьная
+                           производная и упрощение, TeX, разбор на слои, генератор 6 уровней, проверка ответа в 12 точках
+                           и диагноз типичных ошибок; работает и в Node: require('./assets/js/ct-core.js')
+assets/js/chain-trainer.js интерфейс тренажёра: уровни, «по шагам» / «сразу ответ», поле с предпросмотром формулы, экранная
+                           клавиатура, подсказки, решение, слабые места (localStorage ct:v1); «Пример от ИИ» и «Спросить ИИ» —
+                           через GBC.assistant.complete / ask (assistant.js)
 tools/content_neuron.py    статья «Формула одного нейрона» (ru, en, uz) в блоках страниц формул; числа проверяют check_numbers()
                            и check_practice() (17 примеров раздела «Практикум», блок "example" в build.render_blocks):
                            python3 tools/content_neuron.py
