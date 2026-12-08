@@ -26,6 +26,8 @@
   const DEFAULTS = { url: 'http://127.0.0.1:8137', model: 'sonnet', effort: 'low', token: '' };
   // claude-server.zip собирается при публикации курса; сервер у курсов и блога один и тот же
   const SERVER_ZIP = 'https://jakharbek.github.io/ml_gradient_boosting/claude-server.zip';
+  // Приложение для Android (тот же claude-server на телефоне) собирает курс «Математика по косточкам»
+  const ANDROID_APK = 'https://jakharbek.github.io/math_lessons/claude-server.apk';
   const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.22/dist';
   // claude-server передаёт запрос аргументом командной строки; в Windows она ≈ 32 тыс. символов
   const LIMITS = { selection: 2500, section: 7000, page: 2500, history: 6000, question: 4000, total: 22000, storedTurns: 40 };
@@ -77,6 +79,7 @@
       step2: 'Скачайте claude-server и распакуйте архив.',
       step3: 'В папке сервера выполните команду:', step4: 'Нажмите «Проверить снова».',
       forbidden: ['Сервер запущен, но отвечает 403: он не разрешает адрес этой страницы ', '. Перезапустите его командой выше — она разрешает этот адрес.'],
+      android: ['На Android-телефоне', ' — приложение ', ': «Установить» → «Войти» → «Запустить», без терминала и ключа API. Нужны 64-битный телефон и подписка Claude Pro или Max.'],
       download: 'Скачать claude-server (zip)', check: 'Проверить снова', serverOk: 'Сервер на связи', cmdCopy: 'Копировать', cmdCopied: 'Команда скопирована',
       shotBtn: 'Скриншот страницы к вопросу', shotDefault: 'Объясните, что показано на скриншоте.', shotAlt: 'Скриншот, приложенный к вопросу',
       shotGoneUi: 'скриншот (не сохраняется после перезагрузки)', shotRemove: 'Убрать скриншот', shotWill: 'Скриншот будет отправлен с вопросом',
@@ -132,6 +135,7 @@
       step2: 'Download claude-server and unzip it.',
       step3: 'In the server folder, run:', step4: 'Press “Check again”.',
       forbidden: ['The server is running but answers 403: it does not allow the address of this page ', '. Restart it with the command above, which allows this address.'],
+      android: ['On an Android phone', ', use the app ', ': “Install” → “Sign in” → “Start”, no terminal and no API key. You need a 64-bit phone and a Claude Pro or Max subscription.'],
       download: 'Download claude-server (zip)', check: 'Check again', serverOk: 'The server is up', cmdCopy: 'Copy', cmdCopied: 'Command copied',
       shotBtn: 'Attach a screenshot of the page', shotDefault: 'Explain what the screenshot shows.', shotAlt: 'Screenshot attached to the question',
       shotGoneUi: 'screenshot (not kept after reload)', shotRemove: 'Remove the screenshot', shotWill: 'The screenshot will be sent with the question',
@@ -187,6 +191,7 @@
       step2: 'claude-server ni yuklab oling va arxivni oching.',
       step3: 'Server papkasida buyruqni bajaring:', step4: '«Qayta tekshirish»ni bosing.',
       forbidden: ['Server ishlayapti, lekin 403 javob beryapti: u bu sahifa manziliga ruxsat bermaydi ', '. Uni yuqoridagi buyruq bilan qayta ishga tushiring — u bu manzilga ruxsat beradi.'],
+      android: ['Android telefonda', ' — ', ' ilovasi: «O‘rnatish» → «Kirish» → «Ishga tushirish», terminal va API kalitisiz. 64-bitli telefon va Claude Pro yoki Max obunasi kerak.'],
       download: 'claude-server ni yuklab olish (zip)', check: 'Qayta tekshirish', serverOk: 'Server aloqada', cmdCopy: 'Nusxalash', cmdCopied: 'Buyruq nusxalandi',
       shotBtn: 'Savolga sahifa skrinshotini biriktirish', shotDefault: 'Skrinshotda nima ko‘rsatilganini tushuntiring.', shotAlt: 'Savolga biriktirilgan skrinshot',
       shotGoneUi: 'skrinshot (qayta yuklangandan keyin saqlanmaydi)', shotRemove: 'Skrinshotni olib tashlash', shotWill: 'Skrinshot savol bilan yuboriladi',
@@ -1186,6 +1191,7 @@
         H('li', null, T.step3, osSwitch, H('div', { class: 'cmd' }, code, copyCmd), isRemotePage() ? H('small', { class: 'muted remote-note' }, T.remoteNote(root.location.origin)) : null),
         H('li', null, T.step4)
       ),
+      H('p', { class: 'muted' }, H('b', null, T.android[0]), T.android[1], H('a', { href: ANDROID_APK, download: 'claude-server.apk' }, 'Claude Server (APK)'), T.android[2]),
       el.forbidden,
       (el.lna = H('p', { class: 'muted lna', hidden: true })),
       H('div', { class: 'actions' }, download, retry)
