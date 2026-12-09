@@ -311,6 +311,7 @@ def head(lang, title, desc, rel, page, og_type="website", extra=""):
   <link rel="canonical" href="{SITE_URL}{lang}/{page}">
 {hreflang(page)}
   <link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml">
+  <script async src="{rel}assets/js/analytics.js"></script>
 {THEME_BOOT}{FONTS}  <link rel="stylesheet" href="{rel}assets/css/site.css">
   <link rel="stylesheet" href="{rel}assets/css/assistant.css">
 {extra}{ASSISTANT.format(rel=rel)}</head>
